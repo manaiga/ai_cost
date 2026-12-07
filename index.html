@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>生成AIの各社モデル別 API使用料計算機（2026-11-23 更新）</title>
+    <title>生成AIの各社モデル別 API使用料計算機（2026-12-07 更新）</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
@@ -33,7 +33,7 @@
         生成AIの各社モデル別 API使用料計算機
       </h1>
       <p class="text-sm text-gray-600 mb-6">
-        最終更新日: 2026年11月23日（
+        最終更新日: 2026年12月07日（
         <a href="https://platform.openai.com/docs/pricing" class="text-blue-600 hover:underline">OpenAI</a> /
         <a href="https://docs.anthropic.com/en/docs/about-claude/pricing" class="text-blue-600 hover:underline">Anthropic</a> /
         <a href="https://ai.google.dev/gemini-api/docs/pricing" class="text-blue-600 hover:underline">Gemini API</a> /
@@ -338,7 +338,7 @@
             <div class="border-t border-gray-200 px-3 py-3 text-sm leading-relaxed">
               <ul class="list-disc pl-5 space-y-2">
                 <li><strong>Thinking</strong>: Gemini 公式の「Output (including thinking tokens)」などと同様、<strong>本計算でも thinking トークンは出力と同じ $/1M</strong>で積み上げます。内部推論が大きいほど実費は伸びます。</li>
-                <li><strong>単価の前提</strong>: 各公式の <strong>Standard</strong>。GPT-6 / GPT-5.6 は<strong>短コンテキスト帯</strong>、Gemini 3.1 Pro 等は「200k トークン以下」、GPT-5.5 / GPT-5.4 系は「272k 未満コンテキスト」、<strong>Grok は「200k 未満」</strong>（200k 以上は入力・出力とも<strong>倍額</strong>）の掲載に準拠。<strong>コンテキスト量で単価が変わるモデルは、少ない方の帯の1行だけ</strong>を載せています（Claude Haiku 5.5 は 100k 超で 5倍）。長いプロンプトでは公式どおり単価が変わります。<strong>期間限定価格</strong>: <strong>Gemini 4 Carbon / Argon は 2026-11-30 まで</strong>のプロモで、12/01 に $4.00/$20.00 へ倍増（Hydrogen は定価）。Gemini 3.6〜3.8 Flash は 2026-12-31 までのプロモで、2027-01-01 に $1.50/$7.50 へ倍増（Flash-Lite 系は対象外で据え置き）。GPT-5.6 Sol は 2026-11-30 までのプロモ（11/21 から延長）。Claude Sonnet 5 の $2/$10 は導入価格から<strong>恒久価格に変更</strong>（予定されていた 9/1 の値上げは中止）。<strong>DeepSeek は「ピーク料金」を掲載</strong>し、オフピーク（平日 01:00-04:00 / 06:00-10:00 UTC 以外）は<strong>半額</strong>。AWS Nova は Amazon Bedrock On-Demand 料金。<strong>Gemma 4</strong> は Google 製オープンモデルだが Amazon Bedrock 上でホストされるため AWS Bedrock 枠に分類（推論内蔵）。</li>
+                <li><strong>単価の前提</strong>: 各公式の <strong>Standard</strong>。GPT-6 / GPT-5.6 は<strong>短コンテキスト帯</strong>、Gemini 3.1 Pro 等は「200k トークン以下」、GPT-5.5 / GPT-5.4 系は「272k 未満コンテキスト」、<strong>Grok は「200k 未満」</strong>（200k 以上は入力・出力とも<strong>倍額</strong>）の掲載に準拠。<strong>コンテキスト量で単価が変わるモデルは、少ない方の帯の1行だけ</strong>を載せています（Claude Haiku 5.5 は 100k 超で 5倍）。長いプロンプトでは公式どおり単価が変わります。<strong>期間限定価格</strong>: Gemini 3.6〜3.8 Flash は 2026-12-31 までのプロモで、2027-01-01 に $1.50/$7.50 へ倍増（Flash-Lite 系は対象外で据え置き）。Claude Sonnet 5 の $2/$10 は導入価格から<strong>恒久価格に変更</strong>（予定されていた 9/1 の値上げは中止）。<strong>DeepSeek は「ピーク料金」を掲載</strong>し、オフピーク（平日 01:00-04:00 / 06:00-10:00 UTC 以外）は<strong>半額</strong>。AWS Nova は Amazon Bedrock On-Demand 料金。<strong>Gemma 4</strong> は Google 製オープンモデルだが Amazon Bedrock 上でホストされるため AWS Bedrock 枠に分類（推論内蔵）。</li>
                 <li><strong>トークナイザの違い（重要）</strong>: Claude は <strong>4.7 以降のモデルで新しいトークナイザ</strong>を使い、同じ文章でも<strong>約30%多いトークン数</strong>になります（Sonnet 4.6 以前は旧トークナイザ）。したがって単価が下がっても実費が同率で下がるとは限りません。例えば Haiku 4.5（$1/$5、旧）→ Haiku 5.5（$0.10/$0.50、新）は単価では90%減ですが、トークン増加を織り込んだ実ワークロードでの削減幅は<strong>約75%</strong>とされています。</li>
                 <li><strong>EOL（提供終了）</strong>: 各社公式の deprecation / lifecycle 情報に基づく「提供終了（予定）日」。多くは<strong>最短日で、事前告知の上で前後し得ます</strong>。現行世代など未告知のものは「不明」表記。参考: <strong>Gemini 2.5 Pro / 2.5 Flash は 2026-12-01 から 3.8 Flash / 3.5 Flash-Lite へ自動転送</strong>（実質の EOL）、<strong>gpt-5-mini / gpt-5-nano は 2026-12-11</strong>、gpt-4o / gpt-4o-mini / gpt-4.1 / gpt-4.1-mini は 2027-01-14、gpt-5.4-nano は 2027-04-01。<strong>EOL 日は「これより早くはない」という意味で延期されることがあります</strong>（gpt-4o は当初 2026-10-23 とされていたが 2027-01-14 に、Gemini 2.5 系も 10/16 から延びた）。<strong>Nova Premier（2026-09-14）と DeepSeek V4 Flash は EOL 到達済みのため一覧から削除</strong>（V4 Flash 宛のリクエストは現在 V4.1-Flash が処理）。</li>
                 <li><strong>為替レート</strong>: ページ読み込み時に <a href="https://frankfurter.dev/" class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">Frankfurter API</a>（ECB レート）から自動取得。取得失敗時は ¥160（2026-11 時点の水準）を仮に使用し、画面に「取得失敗」と表示します。</li>
@@ -393,8 +393,8 @@
                   "gpt-6.1-terra":           { input: 1.00,  output: 5.00,   thinking: true, released: "2026-10-26" },
                   "gpt-6-sol":               { input: 2.00,  output: 10.00,  thinking: true, released: "2026-09-22" },
                   "gpt-6-luna":              { input: 0.10,  output: 0.50,   thinking: true, released: "2026-09-22" },
-                  // GPT-5.6 世代（Sol は 2026-11-30 までのプロモ価格。11/21 から延長）
-                  "gpt-5.6-sol":             { input: 4.00,  output: 20.00,  thinking: true, released: "2026-07-09" },
+                  // GPT-5.6 世代（Sol のプロモは 2026-11-30 で終了し定価に）
+                  "gpt-5.6-sol":             { input: 5.00,  output: 30.00,  thinking: true, released: "2026-07-09" },
                   "gpt-5.6-terra":           { input: 2.00,  output: 12.00,  thinking: true, released: "2026-07-09" },
                   "gpt-5.6-luna":            { input: 0.20,  output: 1.20,   thinking: true, released: "2026-07-09" },
                   "gpt-5.5 (<272K ctx)":     { input: 5.00,  output: 30.00,  thinking: true, released: "2026-04-24" },
@@ -436,10 +436,11 @@
                   // ai.google.dev/gemini-api/docs/pricing — Paid / Standard
                   // 2026-07-21 リリース: 3.6 Flash / 3.5 Flash-Lite（Cyber は政府・信頼パートナー限定のため未収録）
                   // Flash 3.6〜3.8 は 2026-12-31 までプロモ価格（2027-01-01 に $1.50/$7.50 へ倍増）
-                  // Gemini 4 世代: Carbon / Argon は 〜2026-11-30 プロモ、12/01 に $4.00/$20.00 へ倍増。Hydrogen / Neon は定価
+                  // Gemini 4 世代: Carbon / Argon のプロモは 2026-11-30 で終了し定価 $4.00/$20.00 に。
+                  // Argon は deprecated。2026-12-15 以降の API リクエストは Carbon へ自動転送（実質の EOL）
                   "gemini-4-neon":                             { input: 3.00, output: 15.00, thinking: true, released: "2026-11-18" },
-                  "gemini-4-carbon (〜11/30 プロモ)":            { input: 2.00, output: 10.00, thinking: true, released: "2026-11-10" },
-                  "gemini-4-argon (〜11/30 プロモ)":             { input: 2.00, output: 10.00, thinking: true, released: "2026-10-13" },
+                  "gemini-4-carbon":                           { input: 4.00, output: 20.00, thinking: true, released: "2026-11-10" },
+                  "gemini-4-argon":                            { input: 4.00, output: 20.00, thinking: true,  eol: "2026-12-15", released: "2026-10-13" },
                   "gemini-4-hydrogen":                         { input: 1.50, output: 7.50,  thinking: true, released: "2026-11-12" },
                   "gemini-3.8-flash (〜12/31 プロモ)":           { input: 0.75, output: 3.75,  thinking: true, released: "2026-09-02" },
                   "gemini-3.6-flash (〜12/31 プロモ)":           { input: 0.75, output: 3.75,  thinking: true, released: "2026-07-21" },
@@ -447,10 +448,8 @@
                   "gemini-3.1-pro-preview (≤200k prompt)":     { input: 2.00, output: 12.00, thinking: true, released: "2026-02-19" },
                   "gemini-3.1-flash-lite (text/image/video)":   { input: 0.25, output: 1.50,  thinking: true,  eol: "2027-05-07", released: "2026-05-07" }, // 後継は 3.5 Flash-Lite
                   "gemini-3-flash-preview (text/image/video)":  { input: 0.50, output: 3.00,  thinking: true, released: "2025-12-17" },
-                  // 2.5 Pro / 2.5 Flash は deprecated。2026-12-01 以降の API リクエストは
-                  // それぞれ 3.8 Flash / 3.5 Flash-Lite へ自動転送される（実質の EOL）。2.5 Flash-Lite は告知なし
-                  "gemini-2.5-pro (≤200k prompt)":              { input: 1.25, output: 10.00, thinking: true,  eol: "2026-12-01", released: "2025-06-17" },
-                  "gemini-2.5-flash (text/image/video)":        { input: 0.30, output: 2.50,  thinking: true,  eol: "2026-12-01", released: "2025-06-17" },
+                  // 2.5 Pro / 2.5 Flash は 2026-12-01 から 3.8 Flash / 3.5 Flash-Lite へ自動転送（EOL 到達）。料金表からも消えたため削除。
+                  // 2.5 Flash-Lite は「not deprecated」と明記されており、当面残る
                   "gemini-2.5-flash-lite (text/image/video)":   { input: 0.10, output: 0.40,  thinking: true, released: "2025-07-22" },
                 },
               },

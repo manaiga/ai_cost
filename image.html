@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>生成AIの画像生成 API使用料計算機（2026-11-16 更新）</title>
+    <title>生成AIの画像生成 API使用料計算機（2026-12-07 更新）</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
@@ -33,7 +33,7 @@
         生成AIの画像生成 API使用料計算機
       </h1>
       <p class="text-sm text-gray-600 mb-6">
-        最終更新日: 2026年11月16日（
+        最終更新日: 2026年12月07日（
         <a href="https://platform.openai.com/docs/pricing" class="text-blue-600 hover:underline">OpenAI</a> /
         <a href="https://ai.google.dev/gemini-api/docs/pricing" class="text-blue-600 hover:underline">Gemini API</a> /
         <a href="https://docs.x.ai/developers/pricing" class="text-blue-600 hover:underline">xAI</a> /
@@ -276,6 +276,7 @@
           <div class="border-t border-gray-200 px-4 py-4 text-sm text-gray-700 leading-relaxed">
             <ul class="list-disc pl-5 space-y-2">
               <li><strong>単価の前提</strong>: 各公式の <strong>Standard</strong> 価格、<strong>テキストからの新規生成</strong>。Batch を使えば概ね半額です。編集 / img2img は別料金の場合があります（xAI は入力画像1枚につき +$0.01）。</li>
+              <li><strong>期間限定価格</strong>: <strong>FLUX 3.1 Image Fast / Quality は 2026-12-17 まで 50% オフ</strong>（1K で $0.0075 / $0.015）。終了後は定価の $0.015 / $0.03 に戻ります。</li>
               <li><strong>$/枚への換算</strong>: OpenAI と Gemini は<strong>トークン課金</strong>のため、公式が示す代表的な1枚あたりの消費量で $/枚 に換算しています。実際のプロンプトや出力内容で前後します。</li>
               <li><strong>基準解像度</strong>: その単価が成立する解像度です。4K など高解像度では 2〜4倍になります（例: Nano Banana Pro は 1K/2K $0.134 → 4K $0.24）。</li>
               <li><strong>一次提供元のみ掲載</strong>: fal / Replicate / Together 等のアグリゲータは同じモデルでもホストごとに価格が異なるため、モデル提供元の公式価格に統一しています。</li>
@@ -358,8 +359,11 @@
               "Black Forest Labs": {
                 site_url: "https://bfl.ai",
                 price_url: "https://bfl.ai/pricing",
-                // FLUX 3 は $/枚（解像度別）、FLUX.2 は $/MP（1MP 目の単価を掲載）。FLUX.1 は前世代のため未収録。
+                // FLUX 3 / 3.1 は $/枚（解像度別）、FLUX.2 は $/MP（1MP 目の単価を掲載）。FLUX.1 は前世代のため未収録。
+                // FLUX 3.1 Image は 2026-12-17 まで 50% オフ（定価 Fast $0.015 / Quality $0.03）
                 models: {
+                  "FLUX 3.1 Image Fast (〜12/17 プロモ)":    { perImage: 0.0075, res: "1K", released: "2026-12-03" },
+                  "FLUX 3.1 Image Quality (〜12/17 プロモ)": { perImage: 0.015,  res: "1K", released: "2026-12-03" },
                   "FLUX 3 Image":        { perImage: 0.048, res: "1K", released: "2026-07" },
                   "FLUX 3 Image Klein":  { perImage: 0.009, res: "1K", released: "2026-07" },
                   "FLUX.2 [max]":        { perImage: 0.07,  res: "1MP", released: "2025-11-25" },
